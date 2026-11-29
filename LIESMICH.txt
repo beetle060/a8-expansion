@@ -1,0 +1,143 @@
+BeePi 8-bit Expansion Pack – Atari800, Altirra, Hatari-Profile
+================================================================
+
+Basis: BeePi 3.2 für RPi 5 und BeePi für RPi 3/4/400 (Philippe).
+Auf den RPi-3/4-Images laufen die Emulatoren unter X11 und ARAnyM
+standardmäßig mit JIT – die Erweiterung erkennt das selbst.
+
+Die Erweiterung ersetzt nur
+startemu.sh und start_hatari.sh und fügt neue Dateien hinzu.
+Die Originale werden vorher gesichert.
+
+
+WAS NEU IST
+-----------
+1. Hatari mit Modellauswahl: STE (4 MB, Farbe), TT030, Falcon030
+   (alle mit EmuTOS 1024k und dem H:-Laufwerk wie bisher).
+2. Atari800 und AltirraSDL als weitere Emulatoren.
+3. Rückkehr zu ARAnyM: Beendest du Hatari, Atari800 oder Altirra, ohne
+   vorher etwas anderes zu wählen, startet automatisch wieder ARAnyM.
+   Die alte Endlosschleife aus Hatari gibt es nicht mehr.
+4. Absturzschutz: Stürzt ARAnyM mehrmals direkt nach dem Start ab,
+   wird MMU auf Standard zurückgestellt und schließlich zur Linux-Konsole
+   gewechselt, statt endlos neu zu starten.
+5. beepi-switch: Emulator von Linux aus wechseln, auch per SSH.
+
+Philippes Atari-Programme (sys_sw, sw2host, shutdown, hatastar) funktionieren
+weiter wie bisher. sys_sw startet Hatari dabei mit dem Standardprofil
+hatari.cfg (Mega STE).
+
+
+INSTALLATION
+------------
+Der Pi braucht Internet, zum Beispiel per SSH (Benutzer pi):
+
+  git clone https://github.com/beetle060/beepi-8bit.git
+  cd beepi-8bit
+  sudo ./install.sh               alles, inklusive Altirra
+  sudo ./install.sh --no-altirra  ohne Altirra (schnell)
+
+Aktualisieren: im Ordner beepi-8bit "git pull", dann erneut
+"sudo ./install.sh".
+
+Atari800 und Altirra werden aus den unveränderten Original-Quellen in
+einer getesteten Version gebaut. Altirra braucht auf einem Pi 4/400 etwa
+eine Stunde. Schlägt der Build fehl,
+funktioniert alles andere trotzdem. Dann bitte die Fehlermeldungen
+aufheben.
+
+Danach: sudo reboot
+
+
+EMULATOR WECHSELN
+-----------------
+Per SSH oder an der Linux-Konsole:
+
+  sudo beepi-switch hatari ste       Hatari STE 4 MB
+  sudo beepi-switch hatari tt        Hatari TT030
+  sudo beepi-switch hatari falcon    Hatari Falcon030
+  sudo beepi-switch hatari           Hatari mit hatari.cfg (Original)
+  sudo beepi-switch atari800
+  sudo beepi-switch altirra
+  sudo beepi-switch home             ARAnyM (wie beim Start: JIT auf RPi 3/4)
+  sudo beepi-switch std              ARAnyM Standard
+  sudo beepi-switch mmu              ARAnyM mit MMU (RPi 5)
+  sudo beepi-switch jit              ARAnyM mit JIT (RPi 3/4)
+
+Atari800 und Altirra werden sofort beendet und das neue Ziel gestartet.
+ARAnyM und Hatari werden zum Schutz der (virtuellen) Festplatten NICHT
+einfach abgeschossen – auch in Hatari kann FreeMiNT laufen. beepi-switch
+merkt sich dann nur das neue Ziel. Danach FreeMiNT anhalten:
+XaAES-Taskmanager (Strg+Alt+L) -> "Halt", bzw. Hatari über sein Menü
+beenden. Sobald der Emulator endet, startet startemu das neue Ziel.
+(Nicht Philippes "Shutdown" nehmen – der schaltet den Pi aus.)
+Oder bewusst sofort mit:
+  sudo beepi-switch --force <ziel>
+Bist du an der Linux-Konsole (nach "Quit to host"): sudo startemu
+
+Aus einem Emulator mit H:-Laufwerk (ARAnyM, Hatari) heraus geht es auch
+über Anforderungsdateien im Hauptverzeichnis von H:
+  H:\HATARI   (Inhalt: ste, tt oder falcon), H:\ATARI800, H:\ALTIRRA,
+  H:\STD, H:\MMU, H:\JIT
+Datei anlegen und den Emulator beenden.
+
+Auf dem ARAnyM-Desktop: GO-8BIT.PRG (Ordner atari/ in diesem Paket,
+Quelltext GO-8BIT.GFA bzw. GO-8BIT.LST für GFA-BASIC/GBE). Fragt
+"Atari800 | Altirra | Cancel", setzt das Flag und hält FreeMiNT an.
+Nach dem Beenden des 8-Bit-Emulators kommt ARAnyM zurück.
+Empfohlener Ort: H:\Developments\SYS_change\aranym\ (neben Philippes
+Programmen), dazu ein Desktop-Icon.
+
+
+GPIO-TASTEN
+-----------
+Für Gehäuse mit Funktionstasten (ATAPI/STX) gibt es das getrennte Projekt
+atapi-stx (gpiokeys). Zusammen mit diesem Paket bringt MENU 2 s halten
+aus Hatari, Atari800 und Altirra zurück zu ARAnyM.
+
+
+DATEIEN
+-------
+/h/.system/startemu.sh          Emulator-Steuerung (erweitert)
+/h/.system/start_hatari.sh      liest das Profil aus dem hatari-Flag
+/h/.system/start_atari800.sh    Atari800 (Einstellungen in /h/.system/atari800/)
+/h/.system/start_altirra.sh     AltirraSDL
+/h/.system/hatari/ste.cfg       STE, 8 MHz, 4 MB, Farbmonitor
+  (die drei Profile werden bei der Installation aus deiner hatari.cfg erzeugt)
+/h/.system/hatari/tt.cfg        TT030, 32 MHz, 10 MB ST-RAM + 64 MB TT-RAM, VGA
+/h/.system/hatari/falcon.cfg    Falcon030, 16 MHz, 14 MB + 64 MB TT-RAM, DSP, VGA
+/usr/local/bin/beepi-switch     Wechsel-Befehl
+
+
+ALTIRRA AUF PI 3/4 (X11)
+------------------------
+- Grafik: der einfache SDL-Renderer (ALTIRRA_DISPLAY_BACKEND=sdlrenderer),
+  Vulkan schafft unter X11 nur ~15 fps. Keine Bildschirmeffekte.
+- X11: Page-Flipping aus (/etc/X11/xorg.conf.d/99-zz-beepi-noflip.conf),
+  sonst stockt Altirra im Vollbild. (99-v3d.conf wird bei jedem Boot neu
+  geschrieben, deshalb eine eigene Datei.)
+- Mauszeiger: unclutter blendet ihn nach 1 s aus (/h/.system/autostart).
+  Ein sichtbarer Zeiger über dem Bild halbiert mit VSync die Bildrate.
+- VSync: an einem ~60-Hz-Monitor in Altirra AUS (PAL-Atari = 50 Hz, sonst
+  30 fps). An einem 50-Hz-Monitor (siehe unten) kann VSync AN bleiben.
+- Optional, nur für Monitore, die ~50 Hz können (z. B. Checkmate): in
+  /h/.system/autostart vor "app2start" einen PAL-Modus setzen:
+    xrandr --newmode 1280x1024_PAL 89.72 1280 1328 1440 1688 1024 1028 1033 1066 +hsync +vsync
+    xrandr --addmode HDMI-1 1280x1024_PAL && xrandr --output HDMI-1 --mode 1280x1024_PAL
+  (49,86 Hz = Takt des PAL-Atari, ruhigeres Bild für alle Emulatoren)
+
+
+HATARI AUF PI 3/4 (X11)
+-----------------------
+Die erzeugten Profile (ste/tt/falcon) haben VSync aus und behalten den
+Bildschirmmodus (bUseVsync = FALSE, bKeepResolution = TRUE). Mit VSync auf
+einem 60-Hz-Bild läuft der 50-Hz-ST deutlich zu langsam. Für Philippes
+eigene Profile (hatari.cfg usw.) dieselben zwei Zeilen von Hand ändern.
+
+
+RÜCKGÄNGIG MACHEN
+-----------------
+  sudo ./uninstall.sh
+
+Stellt startemu.sh und start_hatari.sh aus der Sicherung
+wieder her. Atari800 und Altirra bleiben installiert.

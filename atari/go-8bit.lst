@@ -1,0 +1,32 @@
+' Switch from ARAnyM to Atari800 or Altirra
+' based on sys_sw by Ph.Noble - BeePi extension 11/2026
+' startemu returns to ARAnyM when the 8-bit emulator ends
+'
+REM #MAK GBE 68K/prg,GBE V4E/app
+REM #MP= global
+REM #PF= fastload,load alt,malloc alt
+'
+f$="h:\.system\flags\"
+~APPL_INIT()
+ALERT 2,"Start an Atari 8-bit emulator?|All unsaved data will be lost!",1,"Atari800|Altirra|Cancel",choice%
+IF choice%<3
+  IF choice%=1
+    t$="atari800"
+  ELSE
+    t$="altirra"
+  ENDIF
+  ' remove the current ARAnyM flag (std, jit or mmu)
+  FOR i%=0 TO 2
+    g$=f$+MID$("stdjitmmu",i%*3+1,3)
+    IF EXIST(g$)
+      KILL g$
+    ENDIF
+  NEXT i%
+  ' set the new target
+  OPEN "o",#1,f$+t$
+  CLOSE #1
+  ~GEMDOS(336)                    ! Sync files
+  ~GEMDOS(337,0)                  ! Shutdown (halt) - ARAnyM ends
+ENDIF
+~APPL_EXIT()
+END

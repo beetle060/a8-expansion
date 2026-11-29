@@ -1,0 +1,63 @@
+#!/bin/bash
+# beepi-switch - choose the next emulator and end the running one
+# Usage: beepi-switch std|mmu|jit|atari800|altirra
+#        beepi-switch hatari [ste|tt|falcon|<profile>]
+#        beepi-switch home     (ARAnyM, JIT on RPi 3/4)
+#        beepi-switch linux|reboot|shutdown
+#
+# Atari800 and Altirra are ended right away. ARAnyM and Hatari are NOT
+# killed by default: FreeMiNT/TOS could lose unwritten data and a disk image
+# could be left unclean. Halt FreeMiNT (XaAES task manager -> Halt) or quit
+# the emulator yourself; startemu then picks up the new target.
+# --force ends ARAnyM/Hatari anyway (used by the long MENU press for Hatari).
+FLAGS=/h/.system/flags
+EMUS="std mmu jit hatari atari800 altirra"
+FORCE=0
+if [ "${1:-}" = "--force" ]; then FORCE=1; shift; fi
+target=$1; profile=$2
+# "home" = the ARAnyM mode of this BeePi (JIT on RPi 3/4, standard on RPi 5)
+if [ "$target" = home ]; then
+	if [ -f /h/.system/start_jit.sh ]; then target=jit; else target=std; fi
+fi
+
+case $target in
+	std|mmu|jit|hatari|atari800|altirra)
+		if [ $target = hatari ] && [ -n "$profile" ] && [ ! -f /h/.system/hatari/$profile.cfg ]; then
+			echo "Unknown Hatari profile: $profile"; exit 1
+		fi
+		for e in $EMUS; do rm -f "$FLAGS/$e"; done
+		printf '%s' "$profile" > "$FLAGS/$target"
+		;;
+	linux|reboot|shutdown)
+		: > "$FLAGS/$target"
+		;;
+	*)
+		echo "Usage: beepi-switch std|mmu|jit|atari800|altirra|linux|reboot|shutdown"
+		echo "       beepi-switch hatari [profile]"
+		exit 1
+		;;
+esac
+
+# End the running emulator; startemu then starts the new target
+if [ $FORCE = 0 ] && { pgrep -f '^aranym' >/dev/null || pgrep -x hatari >/dev/null; }; then
+	echo "Next target set: $target $profile"
+	echo "ARAnyM/Hatari is running and is not killed (disk safety)."
+	echo "Halt FreeMiNT (XaAES task manager: Ctrl+Alt+L -> Halt) or quit the"
+	echo "emulator - startemu then starts the new target. Or force it now:"
+	echo "  beepi-switch --force $target $profile"
+	exit 0
+fi
+PROCS="aranym aranym-mmu aranym-jit hatari atari800"
+running() {
+	for p in $PROCS; do pgrep -x "$p" >/dev/null && return 0; done
+	pgrep -f AltirraSDL >/dev/null
+}
+for p in $PROCS; do pkill -TERM -x "$p"; done
+pkill -TERM -f AltirraSDL
+for i in 1 2 3 4 5 6; do
+	running || exit 0
+	sleep 0.5
+done
+for p in $PROCS; do pkill -KILL -x "$p"; done
+pkill -KILL -f AltirraSDL
+exit 0
