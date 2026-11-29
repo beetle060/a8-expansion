@@ -80,6 +80,24 @@ mkdir -p "$A8/Games" "$A8/Demos" "$A8/Cartridges" "$A8/System"
 [ -f "$A8/README.TXT" ] || install -m 644 "$HERE/atari/README-ATARI-8.BIT.TXT" "$A8/README.TXT"
 echo "Folder for your ATRs, XEXs and ROMs: H:\\Atari-8.bit\\"
 
+# --- X11 images (RPi 3/4/400) ------------------------------------------------
+# xdotool gives the Altirra window input focus, and page flipping is
+# switched off - async flips fail on vc4 and stall SDL programs in fullscreen
+if grep -qs app2start /etc/xdg/openbox/autostart; then
+	say "X11 tweaks for the Raspberry Pi 3/4/400"
+	apt-get install -y xdotool unclutter-xfixes
+	# hide the idle mouse pointer: a visible pointer over the picture
+	# halves Altirra's frame rate with VSync
+	AS=/h/.system/autostart
+	if [ -f $AS ] && ! grep -q unclutter $AS; then
+		cp -n $AS /h/.system/autostart.orig
+		sed -i 's|^app2start$|unclutter --timeout 1 \&\napp2start|' $AS
+	fi
+	# own file: 99-v3d.conf is regenerated at every boot (rp1_test.sh);
+	# sorted after it, so 99-v3d's Driver line remains the first match
+	install -m 644 "$HERE/files/99-zz-beepi-noflip.conf" /etc/X11/xorg.conf.d/
+fi
+
 # --- Atari800 ----------------------------------------------------------------
 say "Atari800"
 if command -v atari800 >/dev/null; then
@@ -108,21 +126,6 @@ if [ $WITH_ALTIRRA = 1 ]; then
 		libx11-dev libxext-dev libxcursor-dev libxi-dev libxfixes-dev libxrandr-dev \
 		libxss-dev libxtst-dev libasound2-dev libpulse-dev libgl-dev libegl-dev \
 		libgles-dev libdrm-dev libgbm-dev libudev-dev libxkbcommon-dev
-	# X11 images (RPi 3/4): xdotool gives the Altirra window input focus, and
-	# page flipping is switched off - async flips fail on vc4 and stall SDL3
-	if grep -qs app2start /etc/xdg/openbox/autostart; then
-		apt-get install -y xdotool unclutter-xfixes
-		# hide the idle mouse pointer: a visible pointer over the picture
-		# halves Altirra's frame rate with VSync
-		AS=/h/.system/autostart
-		if [ -f $AS ] && ! grep -q unclutter $AS; then
-			cp -n $AS /h/.system/autostart.orig
-			sed -i 's|^app2start$|unclutter --timeout 1 \&\napp2start|' $AS
-		fi
-		# own file: 99-v3d.conf is regenerated at every boot (rp1_test.sh);
-		# sorted after it, so 99-v3d's Driver line remains the first match
-		install -m 644 "$HERE/files/99-zz-beepi-noflip.conf" /etc/X11/xorg.conf.d/
-	fi
 	SRC=/opt/AltirraSDL
 	BIN="$SRC/build/linux-release/src/AltirraSDL/AltirraSDL"
 	if [ "$(git -C "$SRC" rev-parse HEAD 2>/dev/null)" != "$ALTIRRA_COMMIT" ] || [ ! -x "$BIN" ]; then
