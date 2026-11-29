@@ -49,6 +49,14 @@ aufheben.
 Danach: sudo reboot
 
 
+DEINE 8-BIT-DATEIEN
+-------------------
+Der Installer legt H:\Atari-8.bit mit den Unterordnern Games, Demos,
+Cartridges und System an (leer, mit README.TXT). Dort hinein gehören deine
+ATRs, XEXs, Modul-Images und – falls vorhanden – Original-ROMs. Ohne ROMs
+nutzen beide Emulatoren die eingebauten AltirraOS-ROMs.
+
+
 EMULATOR WECHSELN
 -----------------
 Per SSH oder an der Linux-Konsole:

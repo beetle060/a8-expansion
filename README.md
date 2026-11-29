@@ -72,8 +72,11 @@ Only the build is adjusted: Atari800's `configure.ac` is built without
 `-Werror`, and AltirraSDL is configured without MP4 recording and with
 `libatomic` on 32-bit ARM. The program sources themselves are not changed.
 
-Atari800 uses its built-in AltirraOS ROMs unless you provide your own Atari
-ROM images. No Atari ROMs, TOS images or disk images are included here.
+Atari800 and Altirra use their built-in AltirraOS ROMs unless you provide
+your own Atari ROM images. No Atari ROMs, TOS images or disk images are
+included here. The installer creates an empty folder `H:\Atari-8.bit`
+(`Games`, `Demos`, `Cartridges`, `System`) for your own ATRs, XEXs and ROMs –
+reachable from the ARAnyM desktop.
 
 `GO-8BIT.PRG` is our own GFA-BASIC program; its source is included
 (`atari/go-8bit.gfa`, `atari/go-8bit.lst`).

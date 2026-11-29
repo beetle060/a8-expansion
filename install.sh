@@ -67,6 +67,12 @@ if [ -d /h/Developments/SYS_change/aranym ]; then
 	echo "GO-8BIT.PRG -> H:\\Developments\\SYS_change\\aranym\\"
 fi
 
+# --- Folder for the user's 8-bit files (visible in ARAnyM as H:\Atari-8.bit) -
+A8=/h/Atari-8.bit
+mkdir -p "$A8/Games" "$A8/Demos" "$A8/Cartridges" "$A8/System"
+[ -f "$A8/README.TXT" ] || install -m 644 "$HERE/atari/README-ATARI-8.BIT.TXT" "$A8/README.TXT"
+echo "Folder for your ATRs, XEXs and ROMs: H:\\Atari-8.bit\\"
+
 # --- Atari800 ----------------------------------------------------------------
 say "Atari800"
 if command -v atari800 >/dev/null; then
