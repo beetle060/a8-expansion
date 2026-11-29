@@ -18,4 +18,5 @@ done
 [ -f "$SYS/flags/hatari" ] && : > "$SYS/flags/hatari"
 [ -f /h/.system/autostart.orig ] && cp /h/.system/autostart.orig /h/.system/autostart
 rm -f /etc/X11/xorg.conf.d/99-zz-beepi-noflip.conf
+rm -f "$SYS/.ext-last-backup" "$SYS/.ext-version"
 echo "Done. Restart with: sudo reboot"

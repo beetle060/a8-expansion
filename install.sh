@@ -42,13 +42,20 @@ if [ "$EUID" -ne 0 ]; then echo "Please run with sudo."; exit 1; fi
 if [ ! -f "$SYS/startemu.sh" ]; then echo "$SYS/startemu.sh not found - is this a BeePi?"; exit 1; fi
 
 # --- Backup ------------------------------------------------------------------
-BK="$SYS/backup-ext-$(date +%Y%m%d-%H%M%S)"
-say "Saving originals to $BK"
-mkdir -p "$BK"
-for f in startemu.sh start_hatari.sh; do
-	[ -f "$SYS/$f" ] && cp -a "$SYS/$f" "$BK/"
-done
-echo "$BK" > "$SYS/.ext-last-backup"
+# Only the first installation saves BeePi's originals. A re-run (update via
+# git pull) must not back up our own files, or uninstall would restore those.
+PREV=$(cat "$SYS/.ext-last-backup" 2>/dev/null)
+if [ -n "$PREV" ] && [ -d "$PREV" ]; then
+	say "Update: BeePi's originals are already saved in $PREV"
+else
+	BK="$SYS/backup-ext-$(date +%Y%m%d-%H%M%S)"
+	say "Saving originals to $BK"
+	mkdir -p "$BK"
+	for f in startemu.sh start_hatari.sh; do
+		[ -f "$SYS/$f" ] && cp -a "$SYS/$f" "$BK/"
+	done
+	echo "$BK" > "$SYS/.ext-last-backup"
+fi
 
 # --- Scripts and profiles ----------------------------------------------------
 say "Installing startemu, start scripts and Hatari profiles"
