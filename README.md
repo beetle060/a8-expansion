@@ -1,9 +1,19 @@
-# BeePi 8-bit Expansion Pack
+# A8 Expansion Pack
 
-An add-on for **[BeePi](https://sites.google.com/site/beebox68k/beepi)** by
-**Philippe Noble**, the Raspberry Pi distribution from
-**[BeeBox68k](https://sites.google.com/site/beebox68k/home)** that turns a Pi into
-an Atari ST / STE / TT / Falcon with ARAnyM and Hatari.
+An independent add-on that brings the **Atari 8-bit computers (400/800/XL/XE)**
+to a Raspberry Pi running the **BeePi** distribution.
+
+> **Not part of BeePi – no support from Philippe Noble.**
+> BeePi is the work of **Philippe Noble**
+> ([BeeBox68k](https://sites.google.com/site/beebox68k/home),
+> [BeePi](https://sites.google.com/site/beebox68k/beepi)) and emulates the
+> Atari ST / STE / TT / Falcon. This pack is installed **on top of** BeePi and
+> reuses its Linux distribution and scripts with his kind permission – many
+> thanks, Philippe! It is not endorsed or supported by him, so please do **not**
+> contact him about it.
+>
+> Questions and bug reports: **xbeetle@gmail.com** or a GitHub issue in this
+> repository.
 
 The pack keeps BeePi's design – ARAnyM as the home system, emulators chosen by
 flag files – and extends it with:
@@ -16,14 +26,15 @@ flag files – and extends it with:
 - **A safer `startemu`:** quitting a guest emulator returns to ARAnyM instead of
   restarting it in a loop; a crash guard drops to the Linux console instead of
   restarting forever.
-- **`beepi-switch`:** switch emulators from Linux or via SSH. ARAnyM and Hatari
+- **`emu-switch`:** switch emulators from Linux or via SSH. ARAnyM and Hatari
   are never killed without `--force`, to protect FreeMiNT disk images.
 - **Raspberry Pi 4/400 fixes under X11:** focus, renderer, page flipping and
   mouse pointer settings that let Altirra and Hatari run at full speed.
 
 > **Made for BeePi only.** The scripts rely on BeePi's layout (`/h/.system`,
 > its flag files and start scripts). Using them on any other system is at your
-> own risk.
+> own risk. A future BeePi release may change these scripts – check this
+> repository for an updated pack before installing it on a new BeePi version.
 
 ## Status
 
@@ -44,8 +55,8 @@ holding the MENU button returns to ARAnyM.
 The Pi needs internet access. On the BeePi (e.g. via SSH as user `pi`):
 
 ```bash
-git clone https://github.com/beetle060/beepi-8bit.git
-cd beepi-8bit
+git clone https://github.com/beetle060/a8-expansion.git
+cd a8-expansion
 sudo ./install.sh                 # everything, including Altirra
 sudo ./install.sh --no-altirra    # without Altirra (Altirra takes ~1 hour to build on a Pi 4)
 sudo reboot
@@ -81,13 +92,14 @@ reachable from the ARAnyM desktop.
 `GO-8BIT.PRG` is our own GFA-BASIC program; its source is included
 (`atari/go-8bit.gfa`, `atari/go-8bit.lst`).
 
-**Licence of this pack:** to be agreed with Philippe Noble, as `startemu.sh`
-and the Hatari profiles are derived from BeePi. Until then: all rights to
-BeePi's original parts remain with Philippe Noble.
+**BeePi's scripts:** `startemu.sh` and the Hatari profiles are derived from
+BeePi; Philippe Noble kindly allowed their reuse with acknowledgement of his
+original work. The name "BeePi" and the BeePi logo belong to him and are not
+used for this pack.
 
 ## Authors
 
-- **beetle060** – idea, testing on real hardware
+- **beetle060** (xbeetle@gmail.com) – idea, testing on real hardware
 - **Claude** (Anthropic) – co-author of the scripts, installer and documentation
-- Based on **BeePi** by **Philippe Noble** –
-  <https://sites.google.com/site/beebox68k/home>
+- Built on top of **BeePi** by **Philippe Noble** –
+  <https://sites.google.com/site/beebox68k/home> (original work, used with permission)

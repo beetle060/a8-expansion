@@ -23,7 +23,7 @@
 #   STD, MMU, JIT, LINUX, REBOOT, SHUTDOWN   (original BeePi)
 #   HATARI (content = profile), ATARI800, ALTIRRA   (new)
 #
-# Switching from the Linux side: beepi-switch <target> [profile]
+# Switching from the Linux side: emu-switch <target> [profile]
 
 SYS=/h/.system
 FLAGS=$SYS/flags
@@ -116,7 +116,7 @@ while [ ! -f "$FLAGS/shutdown" ]; do
 	if collect_requests; then
 		quick=0
 	elif [ "$(current_target)" != "$target" ] || [ "$(cat "$FLAGS/$target" 2>/dev/null)" != "$before" ]; then
-		# Target changed from outside (beepi-switch, gpiokeys, ARAnyM programs)
+		# Target changed from outside (emu-switch, gpiokeys, ARAnyM programs)
 		quick=0
 	else
 		# Emulator ended without a new choice

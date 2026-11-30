@@ -1,5 +1,5 @@
 #!/bin/bash
-# Undo the BeePi 8-bit Expansion Pack: restores startemu.sh and
+# Undo the A8 Expansion Pack: restores startemu.sh and
 # start_hatari.sh from the last backup. Atari800 and Altirra stay installed
 # (remove with: apt remove atari800 / rm -r /opt/AltirraSDL /usr/local/bin/altirra)
 SYS=/h/.system
@@ -10,7 +10,7 @@ echo "Restoring from $BK"
 for f in startemu.sh start_hatari.sh; do
 	[ -f "$BK/$f" ] && cp -a "$BK/$f" "$SYS/$f"
 done
-rm -f "$SYS/start_atari800.sh" "$SYS/start_altirra.sh" /usr/local/bin/beepi-switch
+rm -f "$SYS/start_atari800.sh" "$SYS/start_altirra.sh" /usr/local/bin/emu-switch /usr/local/bin/beepi-switch
 for p in ste tt falcon; do rm -f "$SYS/hatari/$p.cfg"; done
 for e in atari800 altirra; do
 	if [ -f "$SYS/flags/$e" ]; then rm -f "$SYS/flags/$e"; if [ -f "$SYS/start_jit.sh" ]; then : > "$SYS/flags/jit"; else : > "$SYS/flags/std"; fi; fi

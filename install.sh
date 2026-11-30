@@ -3,7 +3,7 @@
 #   - startemu with Hatari profiles, Atari800, Altirra, return to ARAnyM
 #   - Hatari profiles: ste (4 MB), tt, falcon (generated from the local hatari.cfg)
 #   - works with BeePi for RPi 5 (console) and RPi 3/4/400 (X11, JIT)
-#   - beepi-switch (switch emulator from Linux / via SSH)
+#   - emu-switch (switch emulator from Linux / via SSH)
 #
 # Usage:  sudo ./install.sh             everything
 #         sudo ./install.sh --no-altirra   without Altirra (no long build)
@@ -64,7 +64,8 @@ install -m 755 "$HERE/files/start_hatari.sh"   "$SYS/start_hatari.sh"
 install -m 755 "$HERE/files/start_atari800.sh" "$SYS/start_atari800.sh"
 install -m 755 "$HERE/files/start_altirra.sh"  "$SYS/start_altirra.sh"
 python3 "$HERE/files/make-hatari-profiles.py" "$SYS/hatari"
-install -m 755 "$HERE/files/beepi-switch"      /usr/local/bin/beepi-switch
+install -m 755 "$HERE/files/emu-switch"      /usr/local/bin/emu-switch
+rm -f /usr/local/bin/beepi-switch   # old name before 0.9.1
 [ -e /usr/bin/startemu ] || ln -s "$SYS/startemu.sh" /usr/bin/startemu
 
 # --- Atari-side switch program ----------------------------------------------
@@ -155,15 +156,15 @@ fi
 
 
 echo "$VERSION" > "$SYS/.ext-version"
-say "Done - BeePi 8-bit Expansion Pack $VERSION"
+say "Done - A8 Expansion Pack $VERSION"
 cat <<'T'
 Switch emulator (from Linux or via SSH):
-  sudo beepi-switch hatari ste      Hatari STE 4 MB
-  sudo beepi-switch hatari tt       Hatari TT030
-  sudo beepi-switch hatari falcon   Hatari Falcon030
-  sudo beepi-switch atari800
-  sudo beepi-switch altirra
-  sudo beepi-switch home            back to ARAnyM
+  sudo emu-switch hatari ste      Hatari STE 4 MB
+  sudo emu-switch hatari tt       Hatari TT030
+  sudo emu-switch hatari falcon   Hatari Falcon030
+  sudo emu-switch atari800
+  sudo emu-switch altirra
+  sudo emu-switch home            back to ARAnyM
 Quitting Hatari/Atari800/Altirra also returns to ARAnyM.
 If you are at the Linux console: sudo startemu
 T

@@ -1,9 +1,9 @@
 #!/bin/bash
-# beepi-switch - choose the next emulator and end the running one
-# Usage: beepi-switch std|mmu|jit|atari800|altirra
-#        beepi-switch hatari [ste|tt|falcon|<profile>]
-#        beepi-switch home     (ARAnyM, JIT on RPi 3/4)
-#        beepi-switch linux|reboot|shutdown
+# emu-switch - choose the next emulator and end the running one
+# Usage: emu-switch std|mmu|jit|atari800|altirra
+#        emu-switch hatari [ste|tt|falcon|<profile>]
+#        emu-switch home     (ARAnyM, JIT on RPi 3/4)
+#        emu-switch linux|reboot|shutdown
 #
 # Atari800 and Altirra are ended right away. ARAnyM and Hatari are NOT
 # killed by default: FreeMiNT/TOS could lose unwritten data and a disk image
@@ -32,8 +32,8 @@ case $target in
 		: > "$FLAGS/$target"
 		;;
 	*)
-		echo "Usage: beepi-switch std|mmu|jit|atari800|altirra|linux|reboot|shutdown"
-		echo "       beepi-switch hatari [profile]"
+		echo "Usage: emu-switch std|mmu|jit|atari800|altirra|linux|reboot|shutdown"
+		echo "       emu-switch hatari [profile]"
 		exit 1
 		;;
 esac
@@ -44,7 +44,7 @@ if [ $FORCE = 0 ] && { pgrep -f '^aranym' >/dev/null || pgrep -x hatari >/dev/nu
 	echo "ARAnyM/Hatari is running and is not killed (disk safety)."
 	echo "Halt FreeMiNT (XaAES task manager: Ctrl+Alt+L -> Halt) or quit the"
 	echo "emulator - startemu then starts the new target. Or force it now:"
-	echo "  beepi-switch --force $target $profile"
+	echo "  emu-switch --force $target $profile"
 	exit 0
 fi
 PROCS="aranym aranym-mmu aranym-jit hatari atari800"

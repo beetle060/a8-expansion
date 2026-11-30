@@ -1,5 +1,12 @@
-BeePi 8-bit Expansion Pack – Atari800, Altirra, Hatari-Profile
-================================================================
+A8 Expansion Pack – Atari800, Altirra, Hatari-Profile
+=====================================================
+
+Eine unabhängige Erweiterung, die auf der BeePi-Distribution von
+Philippe Noble aufsetzt (https://sites.google.com/site/beebox68k/home).
+Sie ist KEIN Teil von BeePi und wird von Philippe Noble NICHT unterstützt –
+bitte wende dich mit Fragen nicht an ihn, sondern an
+xbeetle@gmail.com oder über GitHub-Issues in diesem Repository.
+Philippes Skripte werden mit seiner freundlichen Erlaubnis weiterverwendet.
 
 Basis: BeePi 3.2 für RPi 5 und BeePi für RPi 3/4/400 (Philippe).
 Auf den RPi-3/4-Images laufen die Emulatoren unter X11 und ARAnyM
@@ -21,7 +28,7 @@ WAS NEU IST
 4. Absturzschutz: Stürzt ARAnyM mehrmals direkt nach dem Start ab,
    wird MMU auf Standard zurückgestellt und schließlich zur Linux-Konsole
    gewechselt, statt endlos neu zu starten.
-5. beepi-switch: Emulator von Linux aus wechseln, auch per SSH.
+5. emu-switch: Emulator von Linux aus wechseln, auch per SSH.
 
 Philippes Atari-Programme (sys_sw, sw2host, shutdown, hatastar) funktionieren
 weiter wie bisher. sys_sw startet Hatari dabei mit dem Standardprofil
@@ -32,12 +39,12 @@ INSTALLATION
 ------------
 Der Pi braucht Internet, zum Beispiel per SSH (Benutzer pi):
 
-  git clone https://github.com/beetle060/beepi-8bit.git
-  cd beepi-8bit
+  git clone https://github.com/beetle060/a8-expansion.git
+  cd a8-expansion
   sudo ./install.sh               alles, inklusive Altirra
   sudo ./install.sh --no-altirra  ohne Altirra (schnell)
 
-Aktualisieren: im Ordner beepi-8bit "git pull", dann erneut
+Aktualisieren: im Ordner a8-expansion "git pull", dann erneut
 "sudo ./install.sh".
 
 Atari800 und Altirra werden aus den unveränderten Original-Quellen in
@@ -61,26 +68,26 @@ EMULATOR WECHSELN
 -----------------
 Per SSH oder an der Linux-Konsole:
 
-  sudo beepi-switch hatari ste       Hatari STE 4 MB
-  sudo beepi-switch hatari tt        Hatari TT030
-  sudo beepi-switch hatari falcon    Hatari Falcon030
-  sudo beepi-switch hatari           Hatari mit hatari.cfg (Original)
-  sudo beepi-switch atari800
-  sudo beepi-switch altirra
-  sudo beepi-switch home             ARAnyM (wie beim Start: JIT auf RPi 3/4)
-  sudo beepi-switch std              ARAnyM Standard
-  sudo beepi-switch mmu              ARAnyM mit MMU (RPi 5)
-  sudo beepi-switch jit              ARAnyM mit JIT (RPi 3/4)
+  sudo emu-switch hatari ste       Hatari STE 4 MB
+  sudo emu-switch hatari tt        Hatari TT030
+  sudo emu-switch hatari falcon    Hatari Falcon030
+  sudo emu-switch hatari           Hatari mit hatari.cfg (Original)
+  sudo emu-switch atari800
+  sudo emu-switch altirra
+  sudo emu-switch home             ARAnyM (wie beim Start: JIT auf RPi 3/4)
+  sudo emu-switch std              ARAnyM Standard
+  sudo emu-switch mmu              ARAnyM mit MMU (RPi 5)
+  sudo emu-switch jit              ARAnyM mit JIT (RPi 3/4)
 
 Atari800 und Altirra werden sofort beendet und das neue Ziel gestartet.
 ARAnyM und Hatari werden zum Schutz der (virtuellen) Festplatten NICHT
-einfach abgeschossen – auch in Hatari kann FreeMiNT laufen. beepi-switch
+einfach abgeschossen – auch in Hatari kann FreeMiNT laufen. emu-switch
 merkt sich dann nur das neue Ziel. Danach FreeMiNT anhalten:
 XaAES-Taskmanager (Strg+Alt+L) -> "Halt", bzw. Hatari über sein Menü
 beenden. Sobald der Emulator endet, startet startemu das neue Ziel.
 (Nicht Philippes "Shutdown" nehmen – der schaltet den Pi aus.)
 Oder bewusst sofort mit:
-  sudo beepi-switch --force <ziel>
+  sudo emu-switch --force <ziel>
 Bist du an der Linux-Konsole (nach "Quit to host"): sudo startemu
 
 Aus einem Emulator mit H:-Laufwerk (ARAnyM, Hatari) heraus geht es auch
@@ -114,7 +121,7 @@ DATEIEN
   (die drei Profile werden bei der Installation aus deiner hatari.cfg erzeugt)
 /h/.system/hatari/tt.cfg        TT030, 32 MHz, 10 MB ST-RAM + 64 MB TT-RAM, VGA
 /h/.system/hatari/falcon.cfg    Falcon030, 16 MHz, 14 MB + 64 MB TT-RAM, DSP, VGA
-/usr/local/bin/beepi-switch     Wechsel-Befehl
+/usr/local/bin/emu-switch     Wechsel-Befehl
 
 
 ALTIRRA AUF PI 3/4 (X11)
