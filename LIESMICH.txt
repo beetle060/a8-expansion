@@ -106,9 +106,11 @@ Programmen), dazu ein Desktop-Icon.
 
 GPIO-TASTEN
 -----------
-Für Gehäuse mit Funktionstasten (ATAPI/STX) gibt es das getrennte Projekt
-atapi-stx (gpiokeys). Zusammen mit diesem Paket bringt MENU 2 s halten
-aus Hatari, Atari800 und Altirra zurück zu ARAnyM.
+Für Gehäuse im Atari-ST-Stil mit Funktionstasten gibt es das getrennte
+Projekt ST-styled-WedgeCase_Pi_DK68 (gpiokeys):
+https://github.com/beetle060/ST-styled-WedgeCase_Pi_DK68
+Zusammen mit diesem Paket bringt MENU 2 s halten aus Hatari, Atari800
+und Altirra zurück zu ARAnyM.
 
 
 DATEIEN

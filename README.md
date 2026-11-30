@@ -46,9 +46,9 @@ flag files – and extends it with:
 
 All tests were carried out by **beetle060** on his own hardware.
 
-GPIO buttons for Atari-style cases are a separate project:
-[atapi-stx](https://github.com/beetle060/atapi-stx). With both installed,
-holding the MENU button returns to ARAnyM.
+GPIO buttons for Atari ST-style cases are a separate project:
+[ST-styled-WedgeCase_Pi_DK68](https://github.com/beetle060/ST-styled-WedgeCase_Pi_DK68)
+(gpiokeys). With both installed, holding the MENU button returns to ARAnyM.
 
 ## Installation
 
